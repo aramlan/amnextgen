@@ -563,6 +563,19 @@
         font-size: 14px;
         color: var(--mut2);
       }
+      
+#samples{--amx-bg:#fff;--amx-text:#12161c;--amx-muted:#5b6573;--amx-line:#e4e8ee;--amx-accent:#25a244;padding:64px 5%;max-width:1100px;margin:0 auto}
+@media(prefers-color-scheme:dark){#samples{--amx-bg:#161b22;--amx-text:#eef1f5;--amx-muted:#9aa5b4;--amx-line:#2a313b}}
+#samples .amx-eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amx-muted)}
+#samples h2{margin:6px 0 8px}#samples .amx-sub{color:var(--amx-muted);margin:0 0 28px;max-width:560px}
+#samples .amx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+#samples .amx-card{display:flex;flex-direction:column;background:var(--amx-bg);color:var(--amx-text);border:1px solid var(--amx-line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+#samples .amx-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+#samples .amx-thumb{height:120px;display:grid;place-items:center;font-size:48px}
+#samples .amx-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+#samples .amx-tag{font-size:12px;font-weight:700;color:var(--amx-muted)}
+#samples h3{margin:0;font-size:18px}#samples .amx-body p{margin:0;font-size:14px;color:var(--amx-muted);flex:1}
+#samples .amx-cta{margin-top:8px;font-weight:700;color:var(--amx-accent)}
     </style>
   </head>
   <body>
@@ -772,7 +785,30 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> 
+<section id="samples">
+  <div class="amx-eyebrow">Samples · Contoh</div>
+  <h2>See it before you buy it</h2>
+  <p class="amx-sub">Four live demo sites with fictional brands. Click around, try the cart, make a booking. Yours can look like this in 2 weeks.</p>
+  <div class="amx-grid">
+    <a class="amx-card" href="/samples/sample-business.html" target="_blank" rel="noopener">
+      <div class="amx-thumb" style="background:#e6f7fb">🧼</div>
+      <div class="amx-body"><span class="amx-tag">BUSINESS WEBSITE · from RM2,800</span><h3>BersihPro Cleaning</h3><p>Services, trust stats, map and WhatsApp quote button.</p><span class="amx-cta">View sample →</span></div>
+    </a>
+    <a class="amx-card" href="/samples/sample-booking.html" target="_blank" rel="noopener">
+      <div class="amx-thumb" style="background:#fde6ee">✨</div>
+      <div class="amx-body"><span class="amx-tag">BOOKING WEBSITE · from RM4,000</span><h3>Lumi Beauty Studio</h3><p>Pick a service, date and time. Confirmation by WhatsApp.</p><span class="amx-cta">View sample →</span></div>
+    </a>
+    <a class="amx-card" href="/samples/sample-ecommerce.html" target="_blank" rel="noopener">
+      <div class="amx-thumb" style="background:#f3e2cb">☕</div>
+      <div class="amx-body"><span class="amx-tag">ONLINE STORE · from RM6,000</span><h3>Kopi Kampung Co.</h3><p>Product grid, live cart and FPX / card checkout.</p><span class="amx-cta">View sample →</span></div>
+    </a>
+    <a class="amx-card" href="/samples/sample-ai-campaign.html" target="_blank" rel="noopener">
+      <div class="amx-thumb" style="background:#1b1646">🚀</div>
+      <div class="amx-body"><span class="amx-tag">AI CAMPAIGN · from RM10,000</span><h3>Mimpi Besar</h3><p>Interactive AI experience built to be shared.</p><span class="amx-cta">View sample →</span></div>
+    </a>
+  </div>
+</section>
 
     <div class="pr-sec" id="process">
       <div class="w">

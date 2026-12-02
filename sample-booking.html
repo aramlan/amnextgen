@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumi Beauty Studio — Sample Booking Site</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fff6f8;color:#3a2230}
+.demo{background:#3a2230;color:#fff;font-size:13px;padding:8px 16px;text-align:center}.demo a{color:#ffb3c8}
+.hero{text-align:center;padding:48px 5% 24px}.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 8px;color:#b83b66}.hero p{color:#7a5a68;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:16px 5% 48px}.step{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;border:1px solid #f3d5df}
+h2{font-size:16px;margin:0 0 12px}.opts{display:flex;flex-wrap:wrap;gap:8px}
+.o{border:1.5px solid #f0c3d1;background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;color:inherit;text-align:left}.o.on{background:#b83b66;color:#fff;border-color:#b83b66}.o small{display:block;opacity:.75}
+input{width:100%;padding:11px;border:1.5px solid #f0c3d1;border-radius:10px;font:inherit;margin-bottom:8px}
+.go{width:100%;background:#25a244;color:#fff;border:0;border-radius:10px;padding:14px;font-weight:700;font-size:16px;cursor:pointer}.go:disabled{background:#bbb}
+#ok{display:none;background:#e8f7ec;border:1px solid #9ad7ab;border-radius:14px;padding:20px;text-align:center}
+</style></head><body>
+<div class="demo">Sample website by <a href="https://www.amnextgen.dev/">AM Next Gen</a> · fictional brand · Booking Website package</div>
+<div class="hero"><h1>✨ Lumi Beauty Studio</h1><p>Book your appointment in 4 taps. Confirmation by WhatsApp.</p></div>
+<div class="wrap">
+<div class="step"><h2>1. Choose a service</h2><div class="opts" id="sv"></div></div>
+<div class="step"><h2>2. Pick a date</h2><div class="opts" id="dt"></div></div>
+<div class="step"><h2>3. Pick a time</h2><div class="opts" id="tm"></div></div>
+<div class="step"><h2>4. Your details</h2><input id="nm" placeholder="Name"><input id="ph" placeholder="Phone (e.g. 012-345 6789)"></div>
+<button class="go" id="go" disabled onclick="done()">Confirm booking</button>
+<div id="ok"></div></div>
+<script>
+const S=[["Lash Lift",120,"60 min"],["Facial Glow",150,"75 min"],["Hair Treatment",180,"90 min"],["Manicure",60,"45 min"]],T=["10:00","11:30","14:00","15:30","17:00"],B={};
+const D=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);return d});
+function mk(id,arr,key,f){document.getElementById(id).innerHTML=arr.map((a,i)=>`<button class=o data-i=${i}>${f(a)}</button>`).join("");
+document.querySelectorAll("#"+id+" .o").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" .o").forEach(x=>x.classList.remove("on"));b.classList.add("on");B[key]=arr[b.dataset.i];chk()})}
+mk("sv",S,"s",a=>`${a[0]}<small>RM${a[1]} · ${a[2]}</small>`);
+mk("dt",D,"d",d=>d.toLocaleDateString("en-MY",{weekday:"short",day:"numeric",month:"short"}));
+mk("tm",T,"t",a=>a);
+function chk(){go.disabled=!(B.s&&B.d&&B.t&&nm.value&&ph.value)}nm.oninput=ph.oninput=chk;
+function done(){const d=B.d.toLocaleDateString("en-MY",{weekday:"long",day:"numeric",month:"long"});
+ok.style.display="block";ok.innerHTML=`<h2>🎉 Booked, ${nm.value}!</h2><p>${B.s[0]} · ${d} · ${B.t}<br>Deposit RM20 optional via FPX.</p><p><small>Demo only: a real site sends a WhatsApp/email confirmation.</small></p>`;go.style.display="none";ok.scrollIntoView({behavior:"smooth"})}
+</script></body></html>

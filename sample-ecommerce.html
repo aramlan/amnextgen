@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kopi Kampung Co. — Sample Online Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#faf5ee;color:#2b1d14}
+.demo{background:#2b1d14;color:#fff;font-size:13px;padding:8px 16px;text-align:center}.demo a{color:#f2b66d}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:#fff;border-bottom:1px solid #e8dccb}
+.logo{font-weight:800;font-size:20px;color:#8a4b1f}.cart{background:#8a4b1f;color:#fff;border:0;border-radius:20px;padding:8px 16px;font-weight:600;cursor:pointer}
+.hero{padding:56px 5%;text-align:center;background:linear-gradient(#f3e2cb,#faf5ee)}.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 8px}.hero p{max-width:520px;margin:0 auto;color:#6b5646}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;padding:32px 5%}
+.card{background:#fff;border-radius:14px;padding:16px;border:1px solid #e8dccb}.img{height:130px;border-radius:10px;display:grid;place-items:center;font-size:52px;margin-bottom:12px}
+.card h3{margin:0 0 4px}.card small{color:#6b5646}.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700}
+.card button{background:#2b1d14;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+#panel{position:fixed;right:0;top:0;height:100%;width:min(340px,100%);background:#fff;box-shadow:-4px 0 20px #0003;padding:20px;transform:translateX(100%);transition:.25s;overflow:auto}#panel.open{transform:none}
+.line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.pay{width:100%;margin-top:16px;background:#25a244;color:#fff;border:0;border-radius:8px;padding:12px;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:24px;color:#6b5646;font-size:13px}
+</style></head><body>
+<div class="demo">Sample website by <a href="https://www.amnextgen.dev/">AM Next Gen</a> · fictional brand · Online Store package</div>
+<header><span class="logo">☕ Kopi Kampung Co.</span><button class="cart" onclick="tog()">Cart (<span id="n">0</span>)</button></header>
+<section class="hero"><h1>Freshly roasted, straight from Sabah.</h1><p>Small-batch beans, free shipping above RM80 in West Malaysia. Pay with FPX, card or e-wallet.</p></section>
+<div class="grid" id="g"></div>
+<aside id="panel"><h2>Your cart <button onclick="tog()" style="float:right;border:0;background:none;font-size:20px;cursor:pointer">✕</button></h2><div id="items"></div><div class="line"><b>Total</b><b id="t">RM0.00</b></div><button class="pay" onclick="alert('Demo only: FPX / card checkout would open here.')">Checkout with FPX / Card</button></aside>
+<footer>© Kopi Kampung Co. (fictional) · Orders alert you by WhatsApp &amp; email</footer>
+<script>
+const P=[["Tenom Robusta","250g · dark roast",28,"☕","#f3d9b8"],["Sabah Arabica","250g · medium",36,"🫘","#e6cfae"],["Cold Brew Pack","6 bags · smooth",42,"🧊","#d6e8ee"],["Kampung Drip Bags","10 pcs · easy",24,"🧃","#f0e0c0"],["Ceramic Mug","350ml · matte",32,"🍵","#e9d4d4"],["Gift Box","Beans + mug",78,"🎁","#e4e8d0"]];
+const C={};g.innerHTML=P.map((p,i)=>`<div class=card><div class=img style="background:${p[4]}">${p[3]}</div><h3>${p[0]}</h3><small>${p[1]}</small><div class=row>RM${p[2]}<button onclick="add(${i})">Add</button></div></div>`).join("");
+function add(i){C[i]=(C[i]||0)+1;draw();panel.classList.add("open")}
+function tog(){panel.classList.toggle("open")}
+function draw(){let s=0,c=0;items.innerHTML=Object.keys(C).map(i=>{s+=P[i][2]*C[i];c+=C[i];return`<div class=line><span>${P[i][0]} × ${C[i]}</span><span>RM${P[i][2]*C[i]}</span></div>`}).join("");n.textContent=c;t.textContent="RM"+s.toFixed(2)}
+</script></body></html>
